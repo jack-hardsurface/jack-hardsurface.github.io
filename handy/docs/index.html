@@ -179,7 +179,7 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
   <h2 class="sec">What's New in 1.2.0</h2>
   <div class="rule"></div>
 
-  <p class="intro">1.2.0 adds 13 new tools, a pie menu to reach them from, and a new look.</p>
+  <p class="intro">1.2.0 adds 12 new tools, a pie menu to reach them from, and a new look.</p>
 
   <div class="grid2">
     <div class="card">
@@ -207,7 +207,7 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
   <ul>
     <li><b>Build:</b> Draw Mesh, Draw Curve, Smart Curve Extract and Unwrap Face.</li>
     <li><b>Modify:</b> Smart Mirror, Smart Array and Quick Cutter.</li>
-    <li><b>Tidy up:</b> Clean Mesh, Fix Shading, Snap Objects and Sort Stack.</li>
+    <li><b>Tidy up:</b> Fix Shading, Snap Objects and Sort Stack.</li>
     <li><b>Control:</b> a Shortcut or Manual setting for each tool's hotkey, Modal Scale, and on-screen hints you
         can turn off.</li>
   </ul>
@@ -323,11 +323,12 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
     <thead><tr><th>Section</th><th>Tools</th></tr></thead><tbody>
     <tr><td><b>CREATE</b></td><td>Draw Mesh, Draw Curve, Smart Loft, Smart Inset</td></tr>
     <tr><td><b>MODIFY</b></td><td>Offset Cut, Quick Cutter, Smart Mirror, Smart Array</td></tr>
-    <tr><td><b>CLEAN</b></td><td>Smart Clean, Clean Mesh, Fix Shading</td></tr>
+    <tr><td><b>CLEAN</b></td><td>Smart Clean, Fix Shading</td></tr>
     <tr><td><b>UTILITY</b></td><td>Snap Objects, Unwrap Face, Seam Select, Sort Stack</td></tr>
   </tbody></table>
 
   <figure>
+    <!-- TODO: outdated screenshot. Replace images/n_panel.png with one from the final 1.2.0 build, 1640x1000. -->
     <img src="images/n_panel.png" width="1640" height="1000" alt="The Handy tab in the sidebar" loading="lazy">
     <figcaption>The Handy tab in the sidebar, with all four sections open.</figcaption>
   </figure>
@@ -448,6 +449,7 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
     <tr><td><span class="kbd">Tab</span></td><td>Cleans at this distance, then shows what's left.</td></tr>
     <tr><td><span class="kbd">S</span></td><td>Selects what's marked and closes the tool, so you can deal with it by hand.</td></tr>
     <tr><td><span class="kbd">W</span></td><td>Turns Preserve Wires on or off.</td></tr>
+    <tr><td><span class="kbd">D</span></td><td>Turns Dissolve Flat on or off.</td></tr>
     <tr><td><span class="kbd">Enter</span></td><td>Cleans what's still marked and finishes.</td></tr>
     <tr><td><span class="kbd">Esc</span></td><td>Puts the mesh back as it was, even after <span class="kbd">Tab</span>.</td></tr>
   </tbody></table>
@@ -456,6 +458,14 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
   <p>Some edges have no faces on purpose, such as a Skin modifier's base. With Preserve Wires on, as it is each time
      you start the tool, wires that float on their own are kept. Wires left sticking out of a face are still
      removed. Press <span class="kbd">W</span> to turn it off and remove every loose wire.</p>
+
+  <h3>Dissolve Flat</h3>
+  <p>Press <span class="kbd">D</span> to also remove the edges between faces that lie flat together when you clean. It starts
+     off each time you run the tool. Bevels, curves, seams and sharp edges stay, and no merged face gets more than
+     five sides. Flat edges aren't marked beforehand.</p>
+  <p><b>Note:</b> Dissolve Flat always keeps quads. It skips every edge that touches a four-sided face, so a mesh made
+     entirely of quads won't change. To dissolve flat quads, use Blender's own Limited Dissolve: press
+     <span class="kbd">X</span> in Edit Mode and pick it.</p>
 </section>
 
 <!-- ============================= 07 DRAW ============================= -->
@@ -592,7 +602,6 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
     <tr><td><b>Smart Loop</b></td><td>A loop cut that carries on through triangles and n-gons.</td></tr>
     <tr><td><b>Circle</b></td><td>Cuts a round ring of edges around each selected vertex.</td></tr>
     <tr><td><b>UnBevel</b></td><td>Widens, narrows or removes a bevel that's already applied.</td></tr>
-    <tr><td><b>Clean Mesh</b></td><td>Removes edges between faces that lie flat together. Bevels and curves stay.</td></tr>
     <tr><td><b>Fix Shading</b></td><td>Marks sharp edges, smooths the rest and adds a Weighted Normal.</td></tr>
     <tr><td><b>Snap Objects</b></td><td>Drops the selection to the ground, or onto the active object.</td></tr>
     <tr><td><b>Sort Stack</b></td><td>Moves a mesh's Mirror below everything that shapes it, and its shading modifiers last.</td></tr>
@@ -609,6 +618,7 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
   <p class="intro">Open Edit → Preferences and find Handy.</p>
 
   <figure>
+    <!-- TODO: outdated screenshot. Replace images/preferences.png with one from the final 1.2.0 build, 1640x1000. -->
     <img src="images/preferences.png" width="1640" height="1000" alt="Handy's preferences" loading="lazy">
     <figcaption>Handy's preferences. The Handy Pie key has been changed here, so Handy shows what it replaces.</figcaption>
   </figure>
@@ -630,13 +640,12 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
     <tr><td><b>Smart Loop</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">R</span></td><td>Edit Mode</td><td>Shortcut</td></tr>
     <tr><td><b>Quick Cutter</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">Q</span></td><td>Object Mode</td><td>Shortcut</td></tr>
     <tr><td><b>Smart Mirror</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">M</span></td><td>Object Mode</td><td>Shortcut</td></tr>
-    <tr><td><b>Clean Mesh</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td><td>Edit Mode</td><td>Shortcut</td></tr>
+    <tr><td><b>Smart Clean</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td><td>Edit Mode</td><td>Shortcut</td></tr>
     <tr><td><b>Fix Shading</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">N</span></td><td>Both modes</td><td>Shortcut</td></tr>
     <tr><td><b>Smart Loft</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">L</span></td><td>Both modes</td><td>Manual</td></tr>
     <tr><td><b>Draw Mesh</b></td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">D</span></td><td>Both modes</td><td>Manual</td></tr>
     <tr><td><b>Draw Curve</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td><td>Object Mode</td><td>Manual</td></tr>
     <tr><td><b>Smart Curve Extract</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">E</span></td><td>Both modes</td><td>Manual</td></tr>
-    <tr><td><b>Smart Clean</b></td><td><span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td><td>Edit Mode</td><td>Manual</td></tr>
     <tr><td><b>Smart Array</b></td><td><span class="kbd">V</span></td><td>Object Mode</td><td>Manual</td></tr>
   </tbody></table>
   <p>Smart Inset, Offset Cut, Snap Objects, Unwrap Face, Seam Select and Sort Stack also start as Manual, with no key
