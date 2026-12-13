@@ -552,10 +552,19 @@ body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
      <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> applies it.</p>
 
   <h3>Smart Mirror</h3>
-  <p>Mirrors the selected meshes and puts the Mirror modifier below their Booleans, so your cuts are mirrored too.
-     Click an arrow for the side to keep, or press <span class="kbd">X</span>, <span class="kbd">Y</span> or
-     <span class="kbd">Z</span>. Press the same key again for the other side. <span class="kbd">Enter</span> applies
-     it.</p>
+  <p>Smart Mirror uses a Source and Target system. To mirror an object across another:</p>
+  <ol>
+    <li>Select the <b>Target</b> object, the mirror center. Its local axes are used for the mirror plane.</li>
+    <li>Shift-select the <b>Source</b> object, the one to mirror.</li>
+    <li>Press <span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">M</span>.</li>
+    <li>Click an arrow, or press <span class="kbd">X</span>, <span class="kbd">Y</span> or <span class="kbd">Z</span>, then <span class="kbd">Enter</span>
+        to apply.</li>
+  </ol>
+  <p>If the Target has its own Mirror modifier, Handy mirrors across the evaluated plane, through the middle of the
+     whole mirrored shape.</p>
+  <p>If you select only one object, it mirrors across its own origin. The same arrows appear on it: click one for the
+     side to keep, or press an axis key again for the other side.</p>
+  <p>The Mirror modifier goes below the Source's Booleans, so your cuts are mirrored too.</p>
 
   <h3>Unwrap Face</h3>
   <p>For adding detail to a curved surface as if it were flat.</p>
