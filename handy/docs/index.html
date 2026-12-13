@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — Handy 1.2.0 User Guide</title>
+<meta name="description" content="The official Handy 1.2.0 user guide for Blender: installation, Smart Loft, Smart Clean, Draw Mesh, Draw Curve, hotkeys and troubleshooting.">
+<link rel="canonical" href="https://eidosedgestudio.com/handy/docs/">
+<link rel="icon" href="https://eidosedgestudio.com/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="https://eidosedgestudio.com/logo.png">
+<link rel="apple-touch-icon" href="https://eidosedgestudio.com/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --panel:#141414; --panel2:#1a1a1a; --line:#2a2a2a;
+  --text:#d8d8d8; --dim:#9a9a9a; --head:#ffffff; --accent:#b366e6; --code:#dfb2ff;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--text); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.page{max-width:900px;margin:0 auto;padding:0 40px 80px}
+.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0}
+.cover h1{font-size:76px;line-height:1;margin:0;color:var(--head);letter-spacing:-2px;font-weight:800}
+.rule{height:3px;background:var(--accent);width:540px;max-width:100%;margin:22px 0 18px}
+.badges{margin:44px 0 26px;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:#262626;color:var(--dim);padding:11px 20px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:.5px}
+.badge.on{background:var(--accent);color:#fff}
+.toc{margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toc a{display:flex;gap:18px;padding:13px 20px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.toc a:nth-child(odd){background:var(--panel)}
+.toc a:nth-child(even){background:var(--panel2)}
+.toc a span{color:var(--accent);font-weight:800;min-width:26px}
+.toc a em{color:var(--dim);font-style:normal;font-weight:400;margin-left:auto;font-size:13px}
+h2.sec{font-size:38px;color:var(--head);margin:0 0 6px;font-weight:700;letter-spacing:-.5px}
+h2.sec + .rule{width:100px;height:4px;margin:14px 0 26px}
+.note{border-left:3px solid var(--accent);background:var(--panel);padding:14px 18px;margin:0 0 18px;border-radius:0 6px 6px 0}
+.note b{color:var(--accent)}
+code{background:#262626;color:var(--code);padding:2px 7px;border-radius:4px;font-size:13.5px;font-family:"SF Mono",Consolas,monospace}
+.kbd{display:inline-block;background:#2b2b2b;border:1px solid #3a3a3a;border-bottom-width:2px;border-radius:5px;padding:2px 9px;font-size:13px;color:var(--head);font-weight:600}
+
+/* From the MatricX PRO 2.1 guide, with its orange and mint both turned to the accent. */
+a{color:var(--accent);text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cover .logo{width:132px;height:132px;border-radius:14px;margin-bottom:28px;display:block}
+.cover .edition{font-size:22px;color:var(--text);margin:0}
+.byline{color:var(--dim);font-size:14px;margin:0}
+.byline b{color:var(--accent);font-weight:600}
+section{padding-top:56px}
+.kicker{font:12px "SF Mono",Consolas,monospace;color:var(--accent);letter-spacing:2px;margin:0 0 8px}
+.intro{font-size:16.5px;margin:0 0 18px}
+h3{font-size:21px;line-height:1.3;color:var(--head);margin:34px 0 10px;font-weight:700}
+h4{font-size:15px;color:var(--head);margin:22px 0 6px;font-weight:700}
+p{margin:0 0 14px}
+b,strong{color:var(--head);font-weight:600}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:6px 0}
+ul li::marker,ol li::marker{color:var(--accent);font-weight:700}
+figure{margin:22px 0 26px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+figcaption{color:var(--dim);font-size:13px;margin-top:10px;line-height:1.5}
+.warn,.new{background:var(--panel);padding:14px 18px;margin:0 0 18px;border-radius:0 6px 6px 0;border-left:3px solid var(--accent)}
+.warn{border-left-color:var(--head)}
+.new b{color:var(--accent)}
+.note p:last-child,.warn p:last-child,.new p:last-child,.card p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:14px}
+th{background:var(--panel2);color:var(--head);text-align:left;padding:10px 14px;font-size:13px;font-weight:700;border-bottom:2px solid var(--accent)}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h4{margin-top:0;color:var(--accent);font-size:16px}
+footer{color:var(--dim);font-size:12px;text-align:center;padding:40px 0 20px;border-top:1px solid var(--line);margin-top:60px}
+@media (max-width:760px){
+  .grid2{grid-template-columns:1fr}
+  .page{padding:0 16px 60px}
+  .cover h1{font-size:60px}
+  .toc a{flex-wrap:wrap;gap:4px 14px}
+  .toc a em{margin-left:40px;flex-basis:100%}
+  td:first-child{white-space:normal}
+}
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:var(--bg) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{max-width:none;padding:0 16mm}
+  .cover{min-height:auto;padding:30mm 0 0}
+  section{page-break-before:always;padding-top:14mm}
+  figure,.card,.note,.warn,.new,.toc,tr{page-break-inside:avoid}
+  thead{display:table-header-group}
+  h2.sec,h3,h4{page-break-after:avoid}
+}
+
+/* The site's header, fonts and headings, over the guide's own styles. */
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+body{font-family:'Inter',-apple-system,"Segoe UI",sans-serif}
+.cover h1,h2.sec{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.1}
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(10,10,10,.86); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--head); text-decoration: none; font-family: 'Anton', Impact, sans-serif; font-size: 20px; letter-spacing: .5px; }
+.brand img { width: 30px; height: 30px; border-radius: 6px; }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { color: #9a9a9a; text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav a:hover { color: var(--head); }
+
+/* Way back to the Eidos Edge home page, visible on every screen size */
+.home-link { display: inline-flex; align-items: center; gap: 6px; color: #9a9a9a; text-decoration: none; font-size: 13.5px; font-weight: 600;
+  border-left: 1px solid var(--line); padding-left: 16px; white-space: nowrap; transition: color .2s; }
+.home-link:hover { color: var(--accent); }
+.home-link:focus-visible { outline: 2px solid var(--code); outline-offset: 3px; }
+.home-link .short { display: none; }
+@media (max-width: 520px) { .home-link .long { display: none; } .home-link .short { display: inline; } .topbar-inner { gap: 14px; } }
+.home-link:hover,.nav a:hover{color:var(--head)}
+@media (max-width:860px){.nav{display:none}}
+@media (max-width:760px){table{display:block;overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.topbar{display:none}}
+</style>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "44709f751491424a80f4cc6aa5ee3139"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/MatricX-Pro-Page/handy.html"><img src="/MatricX-Pro-Page/assets/handy-logo.png" alt=""> Handy</a>
+    <a class="home-link" href="https://eidosedgestudio.com/"><span aria-hidden="true">&larr;</span><span class="long">All add-ons</span><span class="short">Home</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/MatricX-Pro-Page/handy.html#features">Features</a>
+      <a href="/MatricX-Pro-Page/handy.html#compare">Compare</a>
+      <a href="#contents">Contents</a>
+      <a href="/handy/bug/">Bug Report</a>
+      <a href="/MatricX-Pro-Page/support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+
+<!-- ============================= COVER ============================= -->
+<div class="cover">
+  <img class="logo" src="images/handy_logo.png" alt="Handy logo: two clasped hands on purple">
+  <h1>HANDY</h1>
+  <div class="rule"></div>
+  <p class="edition">Official User Guide</p>
+  <div class="badges">
+    <span class="badge on">1.2.0</span>
+    <span class="badge">BLENDER 4.0 – 5.2</span>
+    <span class="badge">ADD-ON &amp; EXTENSION</span>
+  </div>
+  <p class="byline">Created by <b>Prasanth / Eidos Edge</b><br>
+     Requires Blender 4.0 or newer · tested through Blender 5.2</p>
+</div>
+
+<!-- ============================= CONTENTS ============================= -->
+<section id="contents">
+  <h2 class="sec">Contents</h2>
+  <div class="rule"></div>
+  <div class="toc">
+    <a href="#whatsnew"><span>01</span> What's New in 1.2.0 <em>coming from 1.0? start here</em></a>
+    <a href="#intro"><span>02</span> Introduction</a>
+    <a href="#install"><span>03</span> Installation <em>standalone or extension</em></a>
+    <a href="#interface"><span>04</span> Interface Overview <em>pie menu and N-Panel</em></a>
+    <a href="#loft"><span>05</span> Smart Loft <em>CAD-grade</em></a>
+    <a href="#clean"><span>06</span> Smart Clean</a>
+    <a href="#draw"><span>07</span> Draw Mesh &amp; Draw Curve</a>
+    <a href="#modify"><span>08</span> Modify &amp; Utility Tools</a>
+    <a href="#prefs"><span>09</span> Preferences &amp; Hotkeys</a>
+    <a href="#trouble"><span>10</span> Troubleshooting</a>
+    <a href="#support"><span>11</span> Support</a>
+  </div>
+</section>
+
+<!-- ============================= 01 WHAT'S NEW ============================= -->
+<section id="whatsnew">
+  <p class="kicker">SECTION 01</p>
+  <h2 class="sec">What's New in 1.2.0</h2>
+  <div class="rule"></div>
+
+  <p class="intro">1.2.0 adds 13 new tools, a pie menu to reach them from, and a new look.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Handy Pie Menu</h4>
+      <p>Press <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">H</span> and flick
+         towards a tool. The pie changes between Object Mode and Edit Mode. See Section 04.</p>
+    </div>
+    <div class="card">
+      <h4>CAD-Grade Smart Loft</h4>
+      <p>Loft through up to six profiles at once, steer the result with rails, and turn the seam where you want
+         it. See Section 05.</p>
+    </div>
+    <div class="card">
+      <h4>Smart Clean</h4>
+      <p>Merge by distance that shows you what will go before anything changes. See Section 06.</p>
+    </div>
+    <div class="card">
+      <h4>A new look</h4>
+      <p>Purple branding on the tools' on-screen text and markers, a Handy tab in the sidebar, and a Handy menu
+         in the 3D View's header.</p>
+    </div>
+  </div>
+
+  <h3>Also new</h3>
+  <ul>
+    <li><b>Build:</b> Draw Mesh, Draw Curve, Smart Curve Extract and Unwrap Face.</li>
+    <li><b>Modify:</b> Smart Mirror, Smart Array and Quick Cutter.</li>
+    <li><b>Tidy up:</b> Clean Mesh, Fix Shading, Snap Objects and Sort Stack.</li>
+    <li><b>Control:</b> a Shortcut or Manual setting for each tool's hotkey, Modal Scale, and on-screen hints you
+        can turn off.</li>
+  </ul>
+
+  <div class="new">
+    <p><b>Updating from 1.0?</b> Install the new zip over the old version. You don't need to remove the old one
+       first.</p>
+  </div>
+</section>
+
+<!-- ============================= 02 INTRODUCTION ============================= -->
+<section id="intro">
+  <p class="kicker">SECTION 02</p>
+  <h2 class="sec">Introduction</h2>
+  <div class="rule"></div>
+
+  <p class="intro">Handy is a tight set of hard-surface modeling tools for Blender. Each one does a single job, and
+     does it quickly. No bloat.</p>
+
+  <p>Most tools work live in the viewport. Start one, move the mouse or turn the wheel, watch the result, then
+     click to keep it.</p>
+
+  <h3>Keys most live tools share</h3>
+  <table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><span class="kbd">Enter</span></td><td>Keeps the result. Most drag tools take a click too.</td></tr>
+    <tr><td><span class="kbd">Esc</span> or right-click</td><td>Cancels and puts everything back.</td></tr>
+    <tr><td>Wheel or <span class="kbd">Up</span> / <span class="kbd">Down</span></td><td>Changes the tool's main number, such as segments, copies or distance.</td></tr>
+    <tr><td>Middle mouse</td><td>Turns the view as usual, without leaving the tool.</td></tr>
+  </tbody></table>
+
+  <p>Each tool shows its own keys on screen while it runs, so you don't have to remember them.</p>
+</section>
+
+<!-- ============================= 03 INSTALLATION ============================= -->
+<section id="install">
+  <p class="kicker">SECTION 03</p>
+  <h2 class="sec">Installation</h2>
+  <div class="rule"></div>
+
+  <p class="intro">Handy comes as two zip files with the same tools inside. Only the way Blender installs them
+     differs. There is no asset pack to download.</p>
+
+  <table>
+    <thead><tr><th>File</th><th>Blender</th><th>Which to pick</th></tr></thead><tbody>
+    <tr><td><code>handy-1.2.0.zip</code></td><td>4.2 or newer</td><td><b>Extension.</b> Blender's current way to install add-ons. Use this one if you can.</td></tr>
+    <tr><td><code>handy_1.2.0_standalone.zip</code></td><td>4.0 or newer</td><td><b>Standalone.</b> A classic add-on, and the only one that works in Blender 4.0 and 4.1.</td></tr>
+  </tbody></table>
+
+  <div class="warn">
+    <p><b>Install one, not both,</b> and don't unzip it.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Extension (4.2 or newer)</h4>
+      <ol>
+        <li>Open Edit → Preferences → <b>Get Extensions</b>.</li>
+        <li>Open the arrow at the top right and choose <b>Install from Disk</b>.</li>
+        <li>Pick <code>handy-1.2.0.zip</code>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>Standalone (4.0 and 4.1)</h4>
+      <ol>
+        <li>Open Edit → Preferences → <b>Add-ons</b>.</li>
+        <li>Click <b>Install</b>.</li>
+        <li>Pick <code>handy_1.2.0_standalone.zip</code>.</li>
+        <li>Tick the box beside <b>Handy</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <figure>
+    <img src="images/install.png" width="1640" height="820" alt="Install from Disk in Blender's Preferences" loading="lazy">
+    <figcaption>Install from Disk in Blender's Preferences.</figcaption>
+  </figure>
+
+  <h3>Updating</h3>
+  <p>Install the new zip the same way, over the old version. To change from the standalone to the extension, or
+     back, remove the one you have first.</p>
+</section>
+
+<!-- ============================= 04 INTERFACE ============================= -->
+<section id="interface">
+  <p class="kicker">SECTION 04</p>
+  <h2 class="sec">Interface Overview</h2>
+  <div class="rule"></div>
+
+  <h3>The Handy Pie Menu</h3>
+  <p>Press <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">H</span> in the 3D View.
+     The pie holds the main tools for the mode you're in.</p>
+
+  <table>
+    <thead><tr><th>Mode</th><th>Around the pie</th><th>In the box above</th></tr></thead><tbody>
+    <tr><td><b>Object Mode</b></td><td>Draw Mesh, Draw Curve, Smart Loft, Smart Boolean, Smart Array, Quick Cutter</td><td>Cube, Cylinder, Sphere, Snap Objects, Unwrap Face, Sort Stack</td></tr>
+    <tr><td><b>Edit Mode</b></td><td>Smart Inset, Offset Cut, Smart Clean, Smart Boolean, Seam Select, Smart Curve Extract</td><td>Snap Objects, Unwrap Face, Sort Stack, Fix Shading</td></tr>
+  </tbody></table>
+
+  <p><b>More Tools</b>, at the bottom of the pie, opens the rest in menus. A greyed-out tool needs something
+     selected, or the other mode.</p>
+
+  <figure>
+    <img src="images/pie_menu.png" width="1640" height="1000" alt="The Handy Pie Menu in Object Mode" loading="lazy">
+    <figcaption>The Handy Pie Menu in Object Mode, with More Tools open.</figcaption>
+  </figure>
+
+  <h3>The N-Panel</h3>
+  <p>Press <span class="kbd">N</span> in the 3D View and open the <b>Handy</b> tab. It has four sections you can
+     fold. CLEAN and UTILITY start folded.</p>
+
+  <table>
+    <thead><tr><th>Section</th><th>Tools</th></tr></thead><tbody>
+    <tr><td><b>CREATE</b></td><td>Draw Mesh, Draw Curve, Smart Loft, Smart Inset</td></tr>
+    <tr><td><b>MODIFY</b></td><td>Offset Cut, Quick Cutter, Smart Mirror, Smart Array</td></tr>
+    <tr><td><b>CLEAN</b></td><td>Smart Clean, Clean Mesh, Fix Shading</td></tr>
+    <tr><td><b>UTILITY</b></td><td>Snap Objects, Unwrap Face, Seam Select, Sort Stack</td></tr>
+  </tbody></table>
+
+  <figure>
+    <img src="images/n_panel.png" width="1640" height="1000" alt="The Handy tab in the sidebar" loading="lazy">
+    <figcaption>The Handy tab in the sidebar, with all four sections open.</figcaption>
+  </figure>
+
+  <h3>Two more ways in</h3>
+  <ul>
+    <li><b>Header:</b> the Handy menu in the 3D View's header holds the same tools as the N-Panel.</li>
+    <li><b>Right-click:</b> Handy Quick Actions, at the top of the menu, offers the tools that fit what's
+        selected.</li>
+  </ul>
+</section>
+
+<!-- ============================= 05 SMART LOFT ============================= -->
+<section id="loft">
+  <p class="kicker">SECTION 05</p>
+  <h2 class="sec">Smart Loft (CAD-Grade)</h2>
+  <div class="rule"></div>
+
+  <p class="intro">Smart Loft builds a clean surface through a chain of profiles. You adjust it live, and it picks
+     a segment count that keeps the faces about square.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>From edge loops</h4>
+      <p>In Edit Mode, select two to six edge loops, then run Smart Loft. The loft joins them in the same
+         mesh.</p>
+    </div>
+    <div class="card">
+      <h4>From curves</h4>
+      <p>In Object Mode, select two to six curves, all closed or all open. The loft is a new mesh, and your curves
+         stay as they were.</p>
+    </div>
+  </div>
+
+  <figure>
+    <img src="images/smart_loft.png" width="1640" height="920" alt="A circle and a square curve, and the surface Smart Loft makes between them" loading="lazy">
+    <figcaption>Top: two selected curves, with Smart Loft in the pie. Bottom: the surface it makes.</figcaption>
+  </figure>
+
+  <h3>Multi-Profile</h3>
+  <p>Select every profile at once. Smart Loft goes through them from one end to the other, along the direction
+     they spread furthest, whatever order you selected them in. Each profile keeps its shape.</p>
+
+  <h3>Rails</h3>
+  <p>A rail is an open curve that steers the loft between its profiles. Rails work when you loft curves.</p>
+  <ol>
+    <li>Draw one or two open curves running alongside the profiles. Leave them out of the selection.</li>
+    <li>Select the profiles and start Smart Loft.</li>
+    <li>Press <span class="kbd">R</span> and click each rail. Click a rail again to drop it. Press
+        <span class="kbd">R</span> to stop picking.</li>
+    <li>Press <span class="kbd">]</span> to bring the loft toward the rails, or <span class="kbd">[</span> to ease
+        off. Hold <span class="kbd">Shift</span> for finer steps.</li>
+  </ol>
+  <div class="note">
+    <p><b>Picked a rail and nothing moved?</b> Influence starts at 0. Press <span class="kbd">]</span> until the
+       loft follows the rail. The header shows the current value.</p>
+  </div>
+
+  <h3>Twist and seam alignment</h3>
+  <p>Smart Loft lines closed loops up with the least twist by itself. To move the seam, the place where the
+     loops' vertices meet, press <span class="kbd">T</span> to turn it one vertex, or
+     <span class="kbd">Shift</span>+<span class="kbd">T</span> to turn it back.</p>
+  <p>Edge loops need the same number of vertices to twist. Closed curves always can. Open profiles don't turn.</p>
+
+  <h3>All the keys</h3>
+  <table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>Drag</td><td>Smoothing: how far a blended path follows the profiles before it turns. <span class="kbd">Shift</span> for fine control.</td></tr>
+    <tr><td>Wheel, <span class="kbd">+</span> or <span class="kbd">-</span></td><td>Segments. You can also type the number.</td></tr>
+    <tr><td><span class="kbd">A</span></td><td>Automatic segments again.</td></tr>
+    <tr><td><span class="kbd">B</span></td><td>Switches between a straight path (Linear) and a smooth one (Blend).</td></tr>
+    <tr><td><span class="kbd">T</span> / <span class="kbd">Shift</span>+<span class="kbd">T</span></td><td>Twist.</td></tr>
+    <tr><td><span class="kbd">R</span></td><td>Starts or stops picking rails.</td></tr>
+    <tr><td><span class="kbd">X</span></td><td>Clears the rails.</td></tr>
+    <tr><td><span class="kbd">[</span> <span class="kbd">]</span></td><td>Rail influence, from 0 to 1.</td></tr>
+    <tr><td><span class="kbd">Enter</span> or click</td><td>Keeps the loft.</td></tr>
+    <tr><td><span class="kbd">Esc</span></td><td>Cancels it.</td></tr>
+  </tbody></table>
+
+  <h3>Changing it afterwards</h3>
+  <p>Right after you finish, press <span class="kbd">F9</span> for the Adjust Last Operation panel. Segments, Auto
+     Segments, Twist, Path, Smoothing and Rail Influence can all still be changed there, and the loft still follows
+     the rails you picked.</p>
+</section>
+
+<!-- ============================= 06 SMART CLEAN ============================= -->
+<section id="clean">
+  <p class="kicker">SECTION 06</p>
+  <h2 class="sec">Smart Clean</h2>
+  <div class="rule"></div>
+
+  <p class="intro">Merge by distance, but you see what will go first. Run it in Edit Mode. It checks the whole mesh,
+     whatever is selected.</p>
+
+  <h3>What the colors mean</h3>
+  <table>
+    <thead><tr><th>Marker</th><th>What it found</th></tr></thead><tbody>
+    <tr><td><b>Orange</b></td><td>Overlaps: vertices within the merge distance of another, and edges doubled between them.</td></tr>
+    <tr><td><b>Red</b></td><td>Loose geometry: vertices with no edge, and edges with no face.</td></tr>
+  </tbody></table>
+
+  <figure>
+    <img src="images/smart_clean.png" width="1640" height="920" alt="Smart Clean marking overlaps in orange and loose geometry in red" loading="lazy">
+    <figcaption>Overlaps in orange, loose geometry in red.</figcaption>
+  </figure>
+
+  <h3>Using it</h3>
+  <ol>
+    <li>Start Smart Clean. Nothing in the mesh changes yet.</li>
+    <li>Turn the wheel to set the distance. The markers update when the wheel rests.</li>
+    <li>Press <span class="kbd">Tab</span> to clean and keep checking, or <span class="kbd">Enter</span> to clean
+        and finish.</li>
+  </ol>
+
+  <table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>Wheel</td><td>Merge distance, in steps of 0.001. <span class="kbd">Shift</span> makes it 0.0001.</td></tr>
+    <tr><td><span class="kbd">Tab</span></td><td>Cleans at this distance, then shows what's left.</td></tr>
+    <tr><td><span class="kbd">S</span></td><td>Selects what's marked and closes the tool, so you can deal with it by hand.</td></tr>
+    <tr><td><span class="kbd">W</span></td><td>Turns Preserve Wires on or off.</td></tr>
+    <tr><td><span class="kbd">Enter</span></td><td>Cleans what's still marked and finishes.</td></tr>
+    <tr><td><span class="kbd">Esc</span></td><td>Puts the mesh back as it was, even after <span class="kbd">Tab</span>.</td></tr>
+  </tbody></table>
+
+  <h3>Preserve Wires</h3>
+  <p>Some edges have no faces on purpose, such as a Skin modifier's base. With Preserve Wires on, as it is each time
+     you start the tool, wires that float on their own are kept. Wires left sticking out of a face are still
+     removed. Press <span class="kbd">W</span> to turn it off and remove every loose wire.</p>
+</section>
+
+<!-- ============================= 07 DRAW ============================= -->
+<section id="draw">
+  <p class="kicker">SECTION 07</p>
+  <h2 class="sec">Draw Mesh &amp; Draw Curve</h2>
+  <div class="rule"></div>
+
+  <h3>Draw Mesh</h3>
+  <p class="intro">Click out a shape, pull it into a solid, and cut with it if you like.</p>
+  <ol>
+    <li><b>Draw.</b> Click to place corners. Start on a face and the outline lies flat on it. Start in empty space
+        and it faces the view.</li>
+    <li><b>Close.</b> Click the first point again, or press <span class="kbd">Enter</span>. You need at least three
+        corners.</li>
+    <li><b>Pull.</b> Move the mouse left or right for the depth.</li>
+    <li><b>Finish.</b> Click, or hold a key as you click to choose what it does.</li>
+  </ol>
+
+  <table>
+    <thead><tr><th>Finish with</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Click</td><td>A new object. In Edit Mode, new geometry in the mesh you're editing.</td></tr>
+    <tr><td><span class="kbd">Ctrl</span>+click</td><td>Cuts the shape out of the object you drew on.</td></tr>
+    <tr><td><span class="kbd">Shift</span>+click</td><td>Adds the shape to the object you drew on.</td></tr>
+  </tbody></table>
+
+  <div class="note">
+    <p><b>Cutting and adding</b> work in Object Mode, when the outline was started on an object. They stay live as
+       Boolean modifiers, and the shape itself goes in a hidden <code>Cutters</code> collection.</p>
+  </div>
+
+  <p>Corners snap to vertices, edges and edge midpoints under the mouse. While you draw, hold
+     <span class="kbd">Ctrl</span> for 15° steps, or press <span class="kbd">Backspace</span> to take back the last
+     corner.</p>
+
+  <figure>
+    <img src="images/draw_mesh.png" width="1640" height="920" alt="Drawing an outline with Draw Mesh" loading="lazy">
+    <figcaption>Drawing an outline in empty space, where it faces the view.</figcaption>
+  </figure>
+
+  <h3>Draw Curve</h3>
+  <p class="intro">A pen tool for Bezier curves. Good for pipes, cables, and the profiles and rails of a Smart
+     Loft.</p>
+  <p>Click for a sharp corner. Click and drag for a smooth point. Points land on the surface under the mouse, or on a
+     plane facing the view. <span class="kbd">Enter</span> makes the curve.</p>
+
+  <table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><span class="kbd">T</span></td><td>Through mode: the curve passes smoothly through every point you click, with no handles to drag. Press again to go back.</td></tr>
+    <tr><td><span class="kbd">S</span></td><td>Turns snapping on or off. It snaps to the points of other curves and to vertices. Start on the end of a curve and yours carries on in the same direction.</td></tr>
+    <tr><td><span class="kbd">Ctrl</span></td><td>15° steps.</td></tr>
+    <tr><td><span class="kbd">Shift</span></td><td>Snaps to a 1 m grid.</td></tr>
+    <tr><td><span class="kbd">C</span></td><td>Closes the curve into a loop, or opens it.</td></tr>
+    <tr><td><span class="kbd">Backspace</span></td><td>Takes back the last point.</td></tr>
+  </tbody></table>
+
+  <figure>
+    <img src="images/draw_curve.png" width="1640" height="920" alt="Drawing a curve with Draw Curve" loading="lazy">
+    <figcaption>Drawing a curve in Through mode.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================= 08 MODIFY & UTILITY ============================= -->
+<section id="modify">
+  <p class="kicker">SECTION 08</p>
+  <h2 class="sec">Modify &amp; Utility Tools</h2>
+  <div class="rule"></div>
+
+  <h3>Offset Cut</h3>
+  <p>Adds a support loop on each side of the selected edges. Drag for the distance and use the wheel for more loops.
+     <span class="kbd">C</span> turns the clamp on or off, and <span class="kbd">E</span> spaces the points
+     evenly.</p>
+
+  <h3>Smart Inset</h3>
+  <p>Insets the selected faces by an even distance without moving their outline. Drag or type the distance.
+     <span class="kbd">F</span> goes outward, <span class="kbd">R</span> rounds the corners,
+     <span class="kbd">I</span> insets each face on its own, and <span class="kbd">D</span> switches the drag to
+     depth.</p>
+  <p>In tight shapes, such as a face with a narrow U-shaped notch, the inset stops at the widest distance that fits
+     and doesn't fold over itself. When that happens, the edge it stopped at is marked and the tool says
+     <b>Clamped</b>.</p>
+
+  <h3>Smart Array</h3>
+  <p>Repeats a mesh and stays live, so you can change it later. Press <span class="kbd">L</span> or
+     <span class="kbd">R</span> to switch type.</p>
+  <table>
+    <thead><tr><th>Type</th><th>What it does</th><th>Moving the mouse</th><th><span class="kbd">Ctrl</span>+click a vertex</th></tr></thead><tbody>
+    <tr><td><b>Linear</b></td><td>Copies in a straight line</td><td>Changes the spacing</td><td>Sets the spacing</td></tr>
+    <tr><td><b>Radial</b></td><td>Copies around a pivot, which starts at the 3D cursor</td><td>Changes the count</td><td>Sets the pivot</td></tr>
+  </tbody></table>
+  <p>In both, the wheel changes the count and <span class="kbd">X</span>, <span class="kbd">Y</span> and
+     <span class="kbd">Z</span> pick the axis. In Radial, <span class="kbd">C</span> finds the count that closes the
+     circle. <span class="kbd">Enter</span> keeps the array live, and
+     <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> applies it.</p>
+
+  <h3>Smart Mirror</h3>
+  <p>Mirrors the selected meshes and puts the Mirror modifier below their Booleans, so your cuts are mirrored too.
+     Click an arrow for the side to keep, or press <span class="kbd">X</span>, <span class="kbd">Y</span> or
+     <span class="kbd">Z</span>. Press the same key again for the other side. <span class="kbd">Enter</span> applies
+     it.</p>
+
+  <h3>Unwrap Face</h3>
+  <p>For adding detail to a curved surface as if it were flat.</p>
+  <ol>
+    <li>In Edit Mode, select one connected patch of faces and run Unwrap Face.</li>
+    <li>Model on the flat copy. A preview shows the result wrapped onto the surface as you work.</li>
+    <li>Press <span class="kbd">Enter</span> to wrap it for good. <b>Cancel Unwrap</b>, under More Tools →
+        Create, removes it.</li>
+  </ol>
+
+  <figure>
+    <img src="images/unwrap_face.png" width="1640" height="920" alt="The flat copy of part of a cylinder" loading="lazy">
+    <figcaption>The flat copy of the selected faces, ready to model on.</figcaption>
+  </figure>
+
+  <h3>Everything else</h3>
+  <table>
+    <thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><b>Cube, Cylinder, Sphere</b></td><td>Places a shape on the surface under the mouse. Click to place, <span class="kbd">Ctrl</span>+click to cut, <span class="kbd">Shift</span>+click to add.</td></tr>
+    <tr><td><b>Smart Curve Extract</b></td><td>Turns selected edges, or a curve, into a pipe that stays editable.</td></tr>
+    <tr><td><b>Smart Boolean</b></td><td>Applies a mesh's Boolean modifiers, cleans up the result and shades it.</td></tr>
+    <tr><td><b>Quick Cutter</b></td><td>Scrolls through an object's Boolean cutters, outlining one at a time, and selects the one you want.</td></tr>
+    <tr><td><b>Seam Select</b></td><td>Selects a whole Boolean seam from one of its edges. Called Select Seam under More Tools.</td></tr>
+    <tr><td><b>Boolean Cleanup</b></td><td>Merges the vertices a Boolean's seam doesn't need.</td></tr>
+    <tr><td><b>Smart Loop</b></td><td>A loop cut that carries on through triangles and n-gons.</td></tr>
+    <tr><td><b>Circle</b></td><td>Cuts a round ring of edges around each selected vertex.</td></tr>
+    <tr><td><b>UnBevel</b></td><td>Widens, narrows or removes a bevel that's already applied.</td></tr>
+    <tr><td><b>Clean Mesh</b></td><td>Removes edges between faces that lie flat together. Bevels and curves stay.</td></tr>
+    <tr><td><b>Fix Shading</b></td><td>Marks sharp edges, smooths the rest and adds a Weighted Normal.</td></tr>
+    <tr><td><b>Snap Objects</b></td><td>Drops the selection to the ground, or onto the active object.</td></tr>
+    <tr><td><b>Sort Stack</b></td><td>Moves a mesh's Mirror below everything that shapes it, and its shading modifiers last.</td></tr>
+    <tr><td><b>Safe Edit</b></td><td>Applies a mesh's scale, then enters Edit Mode.</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============================= 09 PREFERENCES ============================= -->
+<section id="prefs">
+  <p class="kicker">SECTION 09</p>
+  <h2 class="sec">Preferences &amp; Hotkeys</h2>
+  <div class="rule"></div>
+
+  <p class="intro">Open Edit → Preferences and find Handy.</p>
+
+  <figure>
+    <img src="images/preferences.png" width="1640" height="1000" alt="Handy's preferences" loading="lazy">
+    <figcaption>Handy's preferences. The Handy Pie key has been changed here, so Handy shows what it replaces.</figcaption>
+  </figure>
+
+  <h3>Smart Hotkey Modes</h3>
+  <p>Each tool's hotkey has a mode beside it:</p>
+  <ul>
+    <li><b>Shortcut:</b> the key is active.</li>
+    <li><b>Manual:</b> the key is off and stays free for Blender or other add-ons. You start the tool from the pie
+        or the N-Panel.</li>
+  </ul>
+  <p>To change a key, set the tool to Shortcut, click the key, then press the one you want.
+     <span class="kbd">Esc</span> cancels. If the key already does something in Blender, Handy tells you what it
+     replaces.</p>
+
+  <table>
+    <thead><tr><th>Tool</th><th>Default key</th><th>Works in</th><th>Starts as</th></tr></thead><tbody>
+    <tr><td><b>Handy Pie</b></td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">H</span></td><td>Both modes</td><td>Shortcut</td></tr>
+    <tr><td><b>Smart Loop</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">R</span></td><td>Edit Mode</td><td>Shortcut</td></tr>
+    <tr><td><b>Quick Cutter</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">Q</span></td><td>Object Mode</td><td>Shortcut</td></tr>
+    <tr><td><b>Smart Mirror</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">M</span></td><td>Object Mode</td><td>Shortcut</td></tr>
+    <tr><td><b>Clean Mesh</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td><td>Edit Mode</td><td>Shortcut</td></tr>
+    <tr><td><b>Fix Shading</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">N</span></td><td>Both modes</td><td>Shortcut</td></tr>
+    <tr><td><b>Smart Loft</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">L</span></td><td>Both modes</td><td>Manual</td></tr>
+    <tr><td><b>Draw Mesh</b></td><td><span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">D</span></td><td>Both modes</td><td>Manual</td></tr>
+    <tr><td><b>Draw Curve</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td><td>Object Mode</td><td>Manual</td></tr>
+    <tr><td><b>Smart Curve Extract</b></td><td><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">E</span></td><td>Both modes</td><td>Manual</td></tr>
+    <tr><td><b>Smart Clean</b></td><td><span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">C</span></td><td>Edit Mode</td><td>Manual</td></tr>
+    <tr><td><b>Smart Array</b></td><td><span class="kbd">V</span></td><td>Object Mode</td><td>Manual</td></tr>
+  </tbody></table>
+  <p>Smart Inset, Offset Cut, Snap Objects, Unwrap Face, Seam Select and Sort Stack also start as Manual, with no key
+     set.</p>
+
+  <h3>Modal Scale</h3>
+  <p>How far a drag changes a value while a tool runs. Lower is finer. If values race ahead of your hand, on a 4K
+     screen or with a fast mouse, try 0.5. It doesn't change the size of the text.</p>
+
+  <h3>On-screen display</h3>
+  <ul>
+    <li><b>Show HUD Hints:</b> the line of keys shown while a tool runs. Turn it off once you know them.</li>
+    <li><b>Show Watermark:</b> the Handy name in the corner of the viewport while a tool runs.</li>
+  </ul>
+
+  <h3>Other settings</h3>
+  <ul>
+    <li><b>Safe Edit on Tab:</b> in Object Mode, <span class="kbd">Tab</span> applies the mesh's scale, then does what
+        it normally does. On by default.</li>
+    <li><b>Check for Updates:</b> looks for a newer Handy when Blender starts. From Blender 4.2 it also needs
+        Blender's Allow Online Access.</li>
+  </ul>
+</section>
+
+<!-- ============================= 10 TROUBLESHOOTING ============================= -->
+<section id="trouble">
+  <p class="kicker">SECTION 10</p>
+  <h2 class="sec">Troubleshooting</h2>
+  <div class="rule"></div>
+
+  <h4>Why are my hotkeys not working?</h4>
+  <p>Check the tool's mode in Handy's preferences. Many tools start as <b>Manual</b>, which turns the key off. Set it
+     to <b>Shortcut</b>. Then check you're in the right mode, as some keys only work in Object Mode or Edit Mode
+     (Section 09).</p>
+
+  <h4>Why does Smart Clean ignore my wireframe?</h4>
+  <p><b>Preserve Wires</b> is on, and it keeps wires that float on their own. Press <span class="kbd">W</span> while
+     Smart Clean runs to turn it off.</p>
+
+  <h4>Why is the text huge or tiny?</h4>
+  <p>Handy's text follows Blender's own size. Change <b>Resolution Scale</b> in Blender's Preferences →
+     Interface.</p>
+
+  <h4>Why do values jump when I drag?</h4>
+  <p>Lower <b>Modal Scale</b> in Handy's preferences.</p>
+
+  <h4>I picked a rail and the loft didn't move</h4>
+  <p>Rail influence starts at 0. Press <span class="kbd">]</span> to raise it.</p>
+
+  <h4>Smart Loft won't twist</h4>
+  <p>Twist needs closed loops with the same number of vertices. The header tells you when it can't turn.</p>
+
+  <h4>Why is a tool greyed out?</h4>
+  <p>It needs a selection, or the other mode. Smart Clean, for example, runs in Edit Mode, and Smart Array in Object
+     Mode.</p>
+
+  <h4>Where did my cutter go?</h4>
+  <p>It's in the <code>Cutters</code> collection, which is hidden after each cut. Click its eye in the Outliner to
+     show it, or use Quick Cutter to select one.</p>
+</section>
+
+<!-- ============================= 11 SUPPORT ============================= -->
+<section id="support">
+  <p class="kicker">SECTION 11</p>
+  <h2 class="sec">Support</h2>
+  <div class="rule"></div>
+
+  <p>Found a bug? Use the <a href="/handy/bug/">bug report form</a>, or the <b>Report a Bug</b> button at the top of
+     Handy's preferences.</p>
+  <p>When you report a problem, include:</p>
+  <ul>
+    <li>Your Blender version and operating system.</li>
+    <li>Your Handy version, and whether you installed the standalone or the extension.</li>
+    <li>The steps that cause it.</li>
+    <li>A screenshot or short recording, and a small <code>.blend</code> file if you can.</li>
+  </ul>
+
+  <div class="note" style="margin-top:36px">
+    <p style="font-size:17px"><b>Thank you for using Handy.</b></p>
+    <p style="color:var(--dim)">Prasanth · Eidos Edge</p>
+  </div>
+</section>
+
+<footer>
+  Handy · Official User Guide · 1.2.0<br>
+  Prasanth / Eidos Edge
+</footer>
+
+</div>
+</body>
+</html>

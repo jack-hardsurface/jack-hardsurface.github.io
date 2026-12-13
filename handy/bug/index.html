@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report a Bug — Handy for Blender</title>
+<meta name="description" content="Report a bug in Handy for Blender: tell us your Blender version, your system and the steps that cause it, and we'll look into it.">
+<link rel="canonical" href="https://eidosedgestudio.com/handy/bug/">
+<link rel="icon" href="https://eidosedgestudio.com/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="https://eidosedgestudio.com/logo.png">
+<link rel="apple-touch-icon" href="https://eidosedgestudio.com/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/MatricX-Pro-Page/assets/pages.css">
+<style>
+/* pages.css names its colors after MatricX's orange and green, and the MatricX pages share it: Handy's purple goes in here. */
+:root { --accent: #b366e6; --code: #dfb2ff; --orange: var(--accent); --orange-hover: #c98af2; --green: var(--code); }
+.btn { border: none; cursor: pointer; font-family: inherit; box-shadow: 0 4px 15px rgba(179,102,230,.3); }
+.btn-small { box-shadow: none; }
+.bug-form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 30px 28px; }
+.bug-form .full { grid-column: 1 / -1; }
+.bug-form label { display: block; color: var(--head); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.bug-form input, .bug-form select, .bug-form textarea { width: 100%; min-height: 52px; padding: 11px 14px; border: 1px solid #3a3a3a;
+  border-radius: 4px; background: #0d0d0d; color: var(--head); font: inherit; }
+.bug-form textarea { min-height: 130px; resize: vertical; }
+.bug-form ::placeholder { color: #8a8a8a; }
+.bug-form :is(input, select, textarea):focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bug-form input::file-selector-button { background: #262626; color: var(--head); border: 1px solid #3a3a3a; border-radius: 4px;
+  padding: 4px 12px; margin-right: 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.bug-form .hint { color: var(--muted); font-size: 14px; margin-top: 8px; }
+@media (max-width: 860px) { .topbar-inner > .btn { margin-left: auto; } }
+@media (max-width: 640px) { .bug-form { grid-template-columns: 1fr; padding: 22px 18px; } }
+</style>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "44709f751491424a80f4cc6aa5ee3139"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/MatricX-Pro-Page/handy.html"><img src="/MatricX-Pro-Page/assets/handy-logo.png" alt=""> Handy</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/MatricX-Pro-Page/handy.html#features">Features</a>
+      <a href="/MatricX-Pro-Page/handy.html#compare">Compare</a>
+      <a href="/handy/docs/">Docs</a>
+      <a href="/handy/bug/" aria-current="page">Bug Report</a>
+      <a href="/MatricX-Pro-Page/support.html">Support</a>
+    </nav>
+    <a href="/MatricX-Pro-Page/handy.html#waitlist" class="btn btn-small">Waitlist</a>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="page-head">
+    <div class="kicker">Handy</div>
+    <h1>Report a <span class="acc">Bug</span></h1>
+    <p class="lead">Tell us what went wrong and how to make it happen again. Every report is read by the developer.</p>
+  </div>
+
+  <!-- PRASANTH: this opens the visitor's email app with the report filled in. An email link can't carry the screenshot,
+       so the hint asks them to attach it. With a form service, put its address in action, remove the hints, and change
+       enctype to "multipart/form-data" so the file is sent too. -->
+  <form class="bug-form" action="mailto:contact@eidosedgestudio.com?subject=Handy%20bug%20report" method="post" enctype="text/plain">
+    <div>
+      <label for="blender">Blender version</label>
+      <input id="blender" type="text" name="Blender version" placeholder="4.5.9" required>
+    </div>
+    <div>
+      <label for="os">Operating system</label>
+      <select id="os" name="Operating system">
+        <option>Windows</option>
+        <option>macOS</option>
+        <option>Linux</option>
+      </select>
+    </div>
+    <div class="full">
+      <label for="version">Handy version</label>
+      <input id="version" type="text" name="Handy version" value="1.2.0" required>
+    </div>
+    <div class="full">
+      <label for="description">Description of the bug</label>
+      <textarea id="description" name="Description of the bug" placeholder="What happened, and what did you expect?" required></textarea>
+    </div>
+    <div class="full">
+      <label for="steps">Steps to reproduce</label>
+      <textarea id="steps" name="Steps to reproduce" placeholder="1. &#10;2. &#10;3. " required></textarea>
+    </div>
+    <div class="full">
+      <label for="screenshot">Screenshot</label>
+      <input id="screenshot" type="file" name="Screenshot" accept="image/*">
+      <p class="hint">Please also attach this picture to the email before you send it. Your browser can't attach it for you.</p>
+    </div>
+    <div class="full">
+      <button class="btn" type="submit">Submit Report</button>
+      <p class="hint">This opens your email app with the report filled in. No email app? Write to
+        <a href="mailto:contact@eidosedgestudio.com">contact@eidosedgestudio.com</a>.</p>
+    </div>
+  </form>
+
+</main>
+
+<footer>
+  <p>Created by Prasanth / Eidos Edge
+    &nbsp;|&nbsp; <a href="/MatricX-Pro-Page/handy.html">Handy</a>
+    &nbsp;|&nbsp; <a href="/handy/docs/">Docs</a>
+    &nbsp;|&nbsp; <a href="/MatricX-Pro-Page/support.html">Support</a></p>
+</footer>
+
+</body>
+</html>

@@ -97,6 +97,8 @@ html:not(.sale-active) [data-sale-only] { display: none !important; }
   box-shadow: 0 4px 15px rgba(242,103,34,.3); transition: background .2s, transform .2s, box-shadow .2s; }
 .btn:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(242,103,34,.45); }
 .btn-xl { font-size: 19px; padding: 22px 44px; }
+/* Bundle buttons while the bundle is paused */
+.btn-paused, .btn-paused:hover { background: #2a2a2a; color: #a0a0a0; box-shadow: none; transform: none; cursor: not-allowed; font-family: inherit; }
 .btn:focus-visible, .nav a:focus-visible, .brand:focus-visible, .more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .guarantee { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: #7d7d7d; }
 .guarantee::before { content: "\2713  "; color: var(--accent); font-weight: 800; }
@@ -211,14 +213,7 @@ footer a:hover { color: var(--orange); }
 </head>
 <body>
 
-<!-- STORE LINKS: every buy button goes to the Complete Bundle on Gumroad with the launch discount code MXN38 (38% off):
-     https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38
-     Creator $144 -> $89.28, Pro $353 -> $218.86, Studio $821 -> $509.02, Enterprise $2,520 -> $1,562.40. Buyers choose the tier at checkout.
-     When the launch offer ends, remove '/MXN38' and update the prices on this page, on the home page and in the Gumroad description. -->
-
-<a class="urgency" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=banner&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener" data-sale-only>
-  <span>&#9889; LAUNCH SALE: Save 38% at checkout<span data-gumroad-only> (Code MXN38)</span></span> <span>&mdash; Ends in <span class="cd" data-countdown>7d 00h 00m 00s</span></span>
-</a>
+<!-- STORE LINKS: the bundle is paused until its update. The buy buttons, tier prices and value table are in this file's git history. -->
 
 <header class="header">
   <a class="brand" href="https://eidosedgestudio.com/"><img src="https://eidosedgestudio.com/assets/eidos-edge-logo.png" alt=""> Eidos <span>Edge</span></a>
@@ -238,9 +233,7 @@ footer a:hover { color: var(--orange); }
     <h1>Model It. Texture It. <span class="accent">Bake It.</span></h1>
     <p class="sub"><b>Handy</b>, <b>MatricX PRO</b> and <b>MatricX Bake</b> &mdash; the complete hard-surface pipeline for Blender, from a blockout to a game-ready asset, in one purchase.</p>
     <div class="hero-ctas">
-      <a class="btn btn-xl" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=hero&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener"><span data-regular="Get the Complete Bundle — $144">Get the Complete Bundle &mdash; $89.28</span></a>
-      <div class="countdown" data-sale-only><span class="cd-label">Launch sale ends in</span><div class="cd-blocks" data-countdown="blocks"><span><b>7</b><i>days</i></span><span><b>00</b><i>hrs</i></span><span><b>00</b><i>min</i></span><span><b>00</b><i>sec</i></span></div></div>
-      <span class="note"><span data-sale-only>Launch price, regular $144 &middot; </span>all three add-ons</span>
+      <button class="btn btn-xl btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
       <span class="guarantee">All three add-ons tested before every release. <a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</span>
     </div>
     <div class="hero-img"><img src="assets/bundle-hero.jpg" width="1920" height="960"
@@ -264,7 +257,7 @@ footer a:hover { color: var(--orange); }
           <li><b>Smart Boolean &amp; Safe Edit</b> for clean cuts at any scale</li>
           <li>Every tool in one <kbd>Ctrl+Shift+H</kbd> menu</li>
         </ul>
-        <div class="worth"><span>Regular price $44</span><a class="more" href="handy.html">Full details &rarr;</a></div>
+        <div class="worth"><span>Launching January 1st</span><a class="more" href="handy.html">Full details &rarr;</a></div>
       </article>
 
       <article class="addon pro">
@@ -292,27 +285,6 @@ footer a:hover { color: var(--orange); }
     </div>
   </section>
 
-  <!-- VALUE: what the bundle saves, at regular and at launch prices -->
-  <section id="value">
-    <div class="section-head">
-      <div class="kicker">The value</div>
-      <h2>Less Than <span class="accent">Buying Separately</span></h2>
-    </div>
-    <div class="value">
-      <table>
-        <thead><tr><th>Add-on</th><th>Regular</th><th data-sale-only><span data-gumroad-only>Launch (MXN38)</span><span data-market-only hidden>Launch (38% off)</span></th></tr></thead>
-        <tbody>
-          <tr><td><span class="dot" style="background:var(--acc-handy)"></span>Handy (Solo)</td><td>$44.00</td><td data-sale-only>$27.28</td></tr>
-          <tr><td><span class="dot" style="background:var(--acc-pro)"></span>MatricX PRO</td><td>$79.00</td><td data-sale-only>$48.98</td></tr>
-          <tr><td><span class="dot" style="background:var(--acc-bake)"></span>MatricX Bake</td><td>$79.00</td><td data-sale-only>$48.98</td></tr>
-          <tr class="sum"><td>Bought separately</td><td>$202.00</td><td data-sale-only>$125.24</td></tr>
-          <tr class="bundle"><td>Complete Bundle (Creator)</td><td>$144.00</td><td data-sale-only>$89.28</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="value-note" data-regular="The bundle saves $58 compared with buying all three separately.">The bundle saves $58 at regular prices, or $35.96 at launch prices, compared with buying all three separately.</p>
-  </section>
-
   <!-- PRICING: Gumroad's four tiers. Every tier includes all three add-ons; the tiers add support and services.
        Tier contents: owner to confirm (Gumroad's tier descriptions are currently blank). -->
   <section id="pricing">
@@ -325,60 +297,51 @@ footer a:hover { color: var(--orange); }
       <div class="plan lead">
         <h3>Creator</h3>
         <div class="for">For 1 artist</div>
-        <div class="price"><span class="now" data-regular="$144">$89.28</span><span class="was" data-sale-only>Regular <s>$144</s></span></div>
-        <div class="save" data-sale-only>LAUNCH PRICE &middot; SAVE 38%</div>
         <ul>
           <li>Handy, MatricX PRO and MatricX Bake</li>
           <li>Email support for 1 artist</li>
           <li>Lifetime updates</li>
         </ul>
-        <a class="btn" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=tier_creator&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener">Get Creator</a>
+        <button class="btn btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
         <p class="guarantee"><a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
       </div>
       <div class="plan">
         <h3>Pro</h3>
         <div class="for">For freelancers (1 artist)</div>
-        <div class="price"><span class="now" data-regular="$353">$218.86</span><span class="was" data-sale-only>Regular <s>$353</s></span></div>
-        <div class="save" data-sale-only>LAUNCH PRICE &middot; SAVE 38%</div>
         <ul>
           <li>Everything in Creator</li>
           <li>Priority email support</li>
           <li>Insider tips &amp; workflows</li>
         </ul>
-        <a class="btn" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=tier_pro&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener">Get Pro</a>
+        <button class="btn btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
         <p class="guarantee"><a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
       </div>
       <div class="plan">
         <h3>Studio</h3>
         <div class="for">For teams of up to 10 artists</div>
-        <div class="price"><span class="now" data-regular="$821">$509.02</span><span class="was" data-sale-only>Regular <s>$821</s></span></div>
-        <div class="save" data-sale-only>LAUNCH PRICE &middot; SAVE 38%</div>
         <ul>
           <li>Everything in Pro, for up to 10 artists</li>
           <li>Onboarding for your team</li>
           <li>Custom workflow advice</li>
           <li>Early access to new features</li>
         </ul>
-        <a class="btn" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=tier_studio&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener">Get Studio</a>
+        <button class="btn btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
         <p class="guarantee"><a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
       </div>
       <div class="plan">
         <h3>Enterprise</h3>
         <div class="for">For large teams (no limit on team size)</div>
-        <div class="price"><span class="now" data-regular="$2,520">$1,562.40</span><span class="was" data-sale-only>Regular <s>$2,520</s></span></div>
-        <div class="save" data-sale-only>LAUNCH PRICE &middot; SAVE 38%</div>
         <ul>
           <li>Everything in Studio, for your whole organization</li>
           <li>Custom feature requests</li>
           <li>Direct roadmap input</li>
           <li>Your studio featured in our showcase</li>
         </ul>
-        <a class="btn" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=tier_enterprise&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener">Get Enterprise</a>
+        <button class="btn btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
         <p class="guarantee"><a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
       </div>
     </div>
-    <p class="pricing-note"><span data-gumroad-only>Checkout on Gumroad.</span><span data-sale-only><span data-gumroad-only> Launch prices use the code MXN38 (38% off), already applied by these links.</span><span data-market-only hidden> Launch prices use the 38% launch coupon at checkout.</span></span> Choose your tier at checkout.
-      The add-on code is GPL-licensed; the tiers are for developer support and services. The price you pay is the one shown at checkout.</p>
+    <p class="pricing-note">The add-on code is GPL-licensed; the tiers are for developer support and services.</p>
   </section>
 
   <!-- FAQ -->
@@ -414,7 +377,7 @@ footer a:hover { color: var(--orange); }
     <div class="kicker">The Complete Bundle</div>
     <h2>From Blockout to <span class="accent">Game-Ready.</span></h2>
     <p>Three add-ons, one pipeline, one purchase.</p>
-    <a class="btn btn-xl" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=final_cta&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener"><span data-regular="Get the Complete Bundle — $144">Get the Complete Bundle &mdash; $89.28</span></a>
+    <button class="btn btn-xl btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
     <p class="guarantee">All three add-ons tested before every release. <a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
   </section>
 </div>

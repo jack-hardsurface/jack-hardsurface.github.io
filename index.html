@@ -85,6 +85,8 @@ html:not(.sale-active) [data-sale-only] { display: none !important; }
 .btn:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(242,103,34,.45); }
 .btn:focus-visible, .ghost:focus-visible, .text-link:focus-visible, .nav a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .btn-xl { font-size: 19px; padding: 22px 44px; }
+/* Bundle buttons while the bundle is paused */
+.btn-paused, .btn-paused:hover { background: #2a2a2a; color: #a0a0a0; box-shadow: none; transform: none; cursor: not-allowed; font-family: inherit; }
 .ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 24px; border: 1px solid #3a3a3a; border-radius: 4px;
   color: var(--head); text-decoration: none; font-weight: 700; font-size: 15px; transition: border-color .2s, color .2s; }
 .ghost:hover { border-color: var(--green); color: var(--green); }
@@ -366,21 +368,16 @@ footer a:hover { color: var(--orange); }
      When the launch offer ends, remove '/MXN38' from these links and update the prices.
      UTM TAGS: every checkout link carries ?utm_source=website&utm_medium=<button>&utm_campaign=<product>_launch,
      so Gumroad's analytics show which button sold. -->
-<!--   Complete Bundle: https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38  ($144 -> $89.28, Creator tier) -->
-<!--   Handy:           https://eidosedge.gumroad.com/l/hgmki/MXN38                  ($44 -> $27.28, Solo tier) -->
+<!--   Complete Bundle: paused until its update -->
+<!--   Handy:           https://eidosedge.gumroad.com/l/hgmki/MXN38                  (not linked until 1.2.0 launches) -->
 <!--   PRO:             https://eidosedge.gumroad.com/l/MatricX-PRO/MXN38            ($79 -> $48.98) -->
 <!--   Bake:            https://eidosedge.gumroad.com/l/MatricXBake/MXN38            ($79 -> $48.98) -->
-
-<!-- 1. URGENCY BANNER -->
-<a class="urgency" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=banner&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener" data-sale-only>
-  <span>&#9889; LAUNCH SALE: Save 38% at checkout (Code MXN38)</span> <span>&mdash; Ends in <span class="cd" data-countdown>7d 00h 00m 00s</span></span>
-</a>
 
 <header class="header">
   <a class="brand" href="#top"><img src="assets/eidos-edge-logo.png" alt=""> Eidos <span>Edge</span></a>
   <nav class="nav" aria-label="Page sections">
     <a href="#products">Add-ons</a>
-    <a href="handy.html">Handy</a>
+    <a href="/MatricX-Pro-Page/handy.html">Handy</a>
     <a href="bundle.html">Bundle</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
@@ -391,7 +388,7 @@ footer a:hover { color: var(--orange); }
 
   <!-- 2. HERO -->
   <section class="hero">
-    <div class="kicker">Handy 1.0 &middot; MatricX PRO 2.1 &middot; MatricX Bake 1.9.1</div>
+    <div class="kicker">Handy 1.2.0 &middot; MatricX PRO 2.1 &middot; MatricX Bake 1.9.1</div>
     <h1>The Complete Blender <span class="orange">Hard-Surface Pipeline.</span></h1>
     <p class="sub"><b>Handy</b> models it. <b>MatricX PRO</b> gives it photorealistic materials. <b>MatricX Bake</b> turns them into game-ready textures.
       The complete hard-surface pipeline for Blender: <b>Modeling, Texturing, and Baking.</b></p>
@@ -403,9 +400,8 @@ footer a:hover { color: var(--orange); }
     </div>
 
     <div class="hero-ctas">
-      <a class="btn btn-xl" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=hero&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener"><span data-regular="Get the Complete Bundle — $144">Get the Complete Bundle &mdash; $89.28</span></a>
-      <div class="countdown" data-sale-only><span class="cd-label">Launch sale ends in</span><div class="cd-blocks" data-countdown="blocks"><span><b>7</b><i>days</i></span><span><b>00</b><i>hrs</i></span><span><b>00</b><i>min</i></span><span><b>00</b><i>sec</i></span></div></div>
-      <span class="note">Handy + MatricX PRO + MatricX Bake<span data-sale-only> &middot; launch price, regular $144</span></span>
+      <button class="btn btn-xl btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
+      <span class="note">Handy + MatricX PRO + MatricX Bake</span>
       <span class="guarantee">All three add-ons tested before every release. <a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</span>
       <a class="text-link" href="#pricing">Or buy individually &darr;</a>
     </div>
@@ -538,9 +534,9 @@ footer a:hover { color: var(--orange); }
         <div class="body">
           <div class="tag">Modeling &middot; New</div>
           <h3>Handy: <span>Modeling Tools</span></h3>
-          <p>Seven hard-surface tools &mdash; UnBevel, Smart Inset, Offset Cut and more &mdash; in one fast Ctrl+Shift+H menu.</p>
+          <p>CAD-grade lofting, visual cleanup, and a Pie Menu &mdash; plus UnBevel, Smart Inset, Offset Cut and more.</p>
           <div class="links">
-            <a class="learn" href="handy.html">Learn More &rarr;</a>
+            <a class="learn" href="/MatricX-Pro-Page/handy.html">Learn More &rarr;</a>
           </div>
         </div>
       </article>
@@ -548,9 +544,8 @@ footer a:hover { color: var(--orange); }
         <div class="media"><img src="assets/bundle-cover.jpg" width="1200" height="600" loading="lazy"
              alt="The Complete Eidos Edge Bundle: Handy, MatricX PRO and MatricX Bake as three books tied with an Eidos Edge ribbon."></div>
         <div class="body">
-          <div class="tag">Best Value</div>
           <h3>The Complete <span>Eidos Edge Bundle</span></h3>
-          <p>MatricX PRO, MatricX Bake and Handy together &mdash; model, texture and bake, <span data-regular="for $58 less than buying all three separately.">for $35.96 less than buying all three at launch prices.</span></p>
+          <p>MatricX PRO, MatricX Bake and Handy together &mdash; model, texture and bake.</p>
           <div class="links">
             <a class="learn" href="bundle.html">Learn More &rarr;</a>
           </div>
@@ -601,7 +596,7 @@ footer a:hover { color: var(--orange); }
     <div class="section-head">
       <div class="kicker">The complete ecosystem</div>
       <h2>Pick Your <span class="orange">Pipeline</span></h2>
-      <p>Buy one add-on, or get all three in the Complete Bundle for less than buying them separately.</p>
+      <p>MatricX PRO and MatricX Bake are available now. Handy launches January 1st, and the Complete Bundle is being updated.</p>
     </div>
     <div class="pricing">
       <div class="plan pro">
@@ -637,40 +632,34 @@ footer a:hover { color: var(--orange); }
 
       <div class="plan handy">
         <img class="plan-logo" src="assets/logos/handy.jpg" width="240" height="240" alt="">
-        <div class="cat">Modeling &middot; Solo tier</div>
+        <div class="cat">Modeling</div>
         <h3>Handy</h3>
-        <div class="price"><span class="now" data-regular="$44">$27.28</span><span class="was" data-sale-only>Regular <s>$44</s></span></div>
-        <div class="save" data-sale-only>LAUNCH PRICE &middot; SAVE 38%</div>
+        <div class="save">LAUNCHING JANUARY 1ST</div>
         <ul>
           <li><b>UnBevel &amp; Smart Inset</b> <span>(fix bevels, keep fillets)</span></li>
           <li><b>Offset Cut &amp; Smart Loop</b> <span>(clean loops around booleans)</span></li>
           <li><b>Smart Boolean &amp; Safe Edit</b> <span>(clean booleans, right scale)</span></li>
           <li><b>One Ctrl+Shift+H menu</b> <span>(every tool, one shortcut)</span></li>
         </ul>
-        <a class="btn" href="https://eidosedge.gumroad.com/l/hgmki/MXN38?utm_source=website&amp;utm_medium=pricing_card&amp;utm_campaign=handy_launch" target="_blank" rel="noopener">Get Handy</a>
-        <p class="guarantee">Backed by 5,851 automated tests. <a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
+        <a class="btn" href="/MatricX-Pro-Page/handy.html">Join the Waitlist for 20% Off</a>
+        <p class="guarantee">Backed by over 6,300 automated tests. <a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
       </div>
 
       <div class="plan featured complete">
-        <span class="badge">BEST VALUE</span>
         <div class="premium plan-art"><img src="assets/bundle-cover.jpg" width="1200" height="600" loading="lazy" alt="The Complete Eidos Edge Bundle: Handy, MatricX PRO and MatricX Bake as three books tied with an Eidos Edge ribbon."></div>
         <div class="cat">Modeling &middot; Texturing &middot; Baking</div>
         <h3>The Complete Eidos Edge Bundle</h3>
-        <div class="price"><span class="now" data-regular="$144">$89.28</span><span class="was" data-sale-only>Regular <s>$144</s></span></div>
-        <div class="save" data-sale-only>LAUNCH PRICE &middot; SAVE 38%</div>
         <ul>
           <li><b>Handy</b> <span>(model it)</span></li>
           <li><b>MatricX PRO</b> <span>(texture it)</span></li>
           <li><b>MatricX Bake</b> <span>(bake it for any engine)</span></li>
           <li><b>Lifetime updates</b> <span>(for all three)</span></li>
         </ul>
-        <a class="btn" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=pricing_card&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener">Get the Complete Bundle</a>
+        <button class="btn btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
         <p class="guarantee">All three add-ons tested before every release. <a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
-        <div class="tiers">Creator tier. Pro, Studio and Enterprise tiers on the <a href="bundle.html#pricing">bundle page</a>.</div>
       </div>
     </div>
     <p class="pricing-note">Checkout on Gumroad.<span data-sale-only> Launch prices use the code MXN38 (38% off), already applied by these links.</span>
-      <span data-regular="The Complete Bundle costs $58 less than PRO, Bake and Handy bought separately.">The Complete Bundle costs $35.96 less than PRO, Bake and Handy bought separately at these prices.</span>
       Launch prices are temporary; the price you pay is the one shown at checkout.</p>
   </section>
 
@@ -711,7 +700,7 @@ footer a:hover { color: var(--orange); }
     <div class="kicker">The Complete Bundle</div>
     <h2>Model It. Texture It. <span class="orange">Ship It.</span></h2>
     <p>Handy, MatricX PRO and MatricX Bake together &mdash; from a raw model to a finished, engine-ready asset.</p>
-    <a class="btn btn-xl" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=final_cta&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener"><span data-regular="Get the Complete Bundle — $144">Get the Complete Bundle &mdash; $89.28</span></a>
+    <button class="btn btn-xl btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
     <p class="guarantee">All three add-ons tested before every release. <a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html#guarantee">30-day support guarantee</a>.</p>
   </section>
 
@@ -740,7 +729,7 @@ footer a:hover { color: var(--orange); }
   <p>
     <a href="https://eidosedgestudio.com/MatricX-Pro-Page/">MatricX PRO</a> &nbsp;|&nbsp;
     <a href="https://eidosedgestudio.com/MatricX-Bake-Page/">MatricX Bake</a> &nbsp;|&nbsp;
-    <a href="https://eidosedgestudio.com/handy.html">Handy</a> &nbsp;|&nbsp;
+    <a href="/MatricX-Pro-Page/handy.html">Handy</a> &nbsp;|&nbsp;
     <a href="https://eidosedgestudio.com/bundle.html">Complete Bundle</a> &nbsp;|&nbsp;
     <a href="https://eidosedgestudio.com/MatricX-Pro-Page/support.html">Support</a> &nbsp;|&nbsp;
     <a href="https://eidosedgestudio.com/MatricX-Pro-Page/terms.html">Terms</a>
@@ -755,8 +744,8 @@ footer a:hover { color: var(--orange); }
 
 <!-- 7. MOBILE BUY BAR -->
 <div class="buybar">
-  <span class="p">Complete Bundle<br><s data-sale-only>$144</s> <b data-regular="$144">$89.28</b></span>
-  <a class="btn" href="https://eidosedge.gumroad.com/l/MatricXUltimateBundle/MXN38?utm_source=website&amp;utm_medium=sticky_bar&amp;utm_campaign=complete_bundle_launch" target="_blank" rel="noopener">Buy Bundle</a>
+  <span class="p">Complete Bundle</span>
+  <button class="btn btn-paused" type="button" disabled>Bundle Update Coming Soon</button>
 </div>
 
 <script>
